@@ -11,10 +11,6 @@
     "typecheck": "tsc",
     "generate": "shopify app generate",
     "deploy": "shopify app deploy",
-    "config:link": "shopify app config link",
-    "config:push": "shopify app config push",
-    "env:pull": "shopify app env pull",
-    "env:show": "shopify app env show",
     "db:migrate": "prisma migrate dev",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
@@ -23,6 +19,7 @@
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
     "@prisma/client": "^5.22.0",
+    "@remix-run/dev": "^2.14.0",
     "@remix-run/node": "^2.14.0",
     "@remix-run/react": "^2.14.0",
     "@remix-run/serve": "^2.14.0",
@@ -35,22 +32,21 @@
     "isbot": "^5.1.17",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "zod": "^3.23.8"
+    "zod": "^3.23.8",
+    "vite": "^5.4.10",
+    "vite-tsconfig-paths": "^5.1.0"
   },
   "devDependencies": {
-    "@remix-run/dev": "^2.14.0",
     "@shopify/api-codegen-preset": "^1.1.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "eslint": "^8.57.1",
     "eslint-plugin-react": "^7.37.2",
     "prisma": "^5.22.0",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.10",
-    "vite-tsconfig-paths": "^5.1.0"
+    "typescript": "^5.6.3"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": "20.x"
   },
   "type": "module"
 }

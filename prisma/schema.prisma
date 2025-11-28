@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String?
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  
+  @@index([shop])
+}
+
+model Store {
+  id              String    @id @default(cuid())
+  shopDomain      String    @unique
+  shopName        String?
+  email           String?
+  plan            String    @default("free")
+  brandVoice      String?   @db.Text
+  targetAudience  String?
+  toneStyle       String?   @default("professional")
+  creditsUsed     Int       @default(0)
+  creditsLimit    Int       @default(100)
+  installedAt     DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  generations     Generation[]
+  keywords        Keyword[]
+  
+  @@index([shopDomain])
+}
+
+model Generation {
+  id              String    @id @default(cuid())
+  storeId         String
+  store           Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  productId       String
+  productTitle    String
+  inputData       Json
+  generatedContent Json
+  selectedVariant String?
+  status          GenerationStatus @default(PENDING)
+  publishedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  
+  @@index([storeId])
+  @@index([productId])
+  @@index([status])
+}
+
+enum GenerationStatus {
+  PENDING
+  GENERATED
+  PUBLISHED
+  FAILED
+}
+
+model Keyword {
+  id              String    @id @default(cuid())
+  storeId         String
+  store           Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  keyword         String
+  volume          Int?
+  isTarget        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  
+  @@unique([storeId, keyword])
+  @@index([storeId])
+}
+
+model BulkJob {
+  id              String    @id @default(cuid())
+  shopDomain      String
+  productIds      String[]
+  totalProducts   Int
+  processedCount  Int       @default(0)
+  status          BulkJobStatus @default(QUEUED)
+  errorMessage    String?   @db.Text
+  startedAt       DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime  @default(now())
+  
+  @@index([shopDomain])
+  @@index([status])
+}
+
+enum BulkJobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
